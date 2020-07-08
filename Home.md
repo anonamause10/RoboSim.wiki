@@ -32,19 +32,24 @@ One of the main features of this simulator is the ability to run scripts using P
 3. Open a terminal in VSCode, by using the keyboard command Ctrl+` or going to View->Terminal. A terminal will open up in the bottom of the screen.
 4. In the terminal, use the command "pip install robosim3d" (Note: on MacOS, depending on if python 3 is active, users may need to use "pip3 install robosim3d" instead. To check this, VSCode will display which python version is active in the bottom left).
 5. Users can use one copy and paste the test script into a new file, (created by clicking on the new file button, or File -> New file) naming it "test.py" or something along those lines, and pasting in the test script provided. 
+
 Here is the test script:
-`from robosim3d import Robot
+
+``` python
+from robosim3d import Robot
 robot = Robot()
 while(not robot.connected):
     robot.wait()
 while(not robot.started):
     robot.wait()
 print("running")
+# Robot moves forward until it is 5 units away from a wall or obstacle
 robot.setForwardVel(0.5)
 while(robot.getForwardDist()>5):
     robot.wait()
 robot.setForwardVel(0)
-robot.stop()`
+robot.stop()
+```
 6. To run the script, make sure that the RoboSim app is open and running. In the terminal, use the command "python test.py", replacing "test.py" with the name of your file if you named it something different, and then go to the RoboSim app and hit the start script button. (Note: Again, depending on the active version of python for MacOS users, they may need to replace the keyword python in the command with python3). 
 7. The robot in the app should start doing whatever you tell it to in the script. If you want to stop mid-script, hit the "stop script" button in the RoboSim app. To reset the robots position, use the Reset Robot Position button.
 8. The nature of the method used to connect the python script with the RoboSim app can lead to some issues if a script is run without the RoboSim app being ready. If for some reason you run a python script without the RoboSim app open, it may result in an infinite loop in the python script. To stop this, place your cursor in the terminal in VSCode and use the keyboard shortcut Ctrl+C to stop the script. If this for some reason does not stop the script(if the script is stopped properly, a new line such as "PS C:\Users\<UserName>\Desktop\RoboSim Scripts>" will appear, you will have to hard stop the terminal by clicking the trash can icon to delete it.
