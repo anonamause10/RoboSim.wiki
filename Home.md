@@ -12,7 +12,7 @@ Download the proper .zip file from the [releases](https://github.com/anonamause1
 ## Usage
 
 ### Basic usage
-When you load in, you will be looking at the back of the robot (unfortunately, the arm on top doesn't do anything quite yet). When you click anywhere, your mouse will disappear and you will be able to move around the camera(depending on your camera mode). To reveal the mouse at any time, hit the escape button. You can then use the mouse to interact with the several settings present on the screen.
+When you load in, you will be looking at the back of the robot (unfortunately, the arm on top doesn't do anything quite yet). When you click anywhere, your mouse will disappear and you will be able to move around the camera(depending on your camera mode). To reveal the mouse at any time, hit the escape button. You can then use the mouse to interact with the several settings present on the screen. Check the "Toggle Telecontrol" check box to be able to control the robot with the keyboard, using WASD/Arrow keys.
 
 ### Camera
 There are 4 camera modes available
