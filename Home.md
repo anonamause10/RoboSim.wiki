@@ -45,18 +45,26 @@ Here is the test script:
 
 ``` python
 from robosim3d import Robot
+import time
 robot = Robot()
 while(not robot.connected):
     robot.wait()
 while(not robot.started):
     robot.wait()
 print("running")
-# Robot moves forward until it is 5 units away from a wall or obstacle
-robot.setForwardVel(0.5)
-while(robot.getForwardDist()>5):
+# Robot will move forwards for two seconds, turn until facing rightwards, and then move forwards until it is 5 units away from an obstacle or the wass
+robot.setForwardVel(0.5)#start moving forwards
+time.sleep(2)#wait two seconds
+robot.setForwardVel(0)#stop
+robot.setTurnVel(0.5)#start turning to the right
+while(robot.getGyroAngle()<90 or robot.getGyroAngle()>180): #keep turning until facing the right
     robot.wait()
-robot.setForwardVel(0)
-robot.stop()
+robot.setTurnVel(0)#stop turning
+robot.setForwardVel(0.5)#start moving forward
+while(robot.getForwardDist()>5): #keep moving forward until close enough to a wall or obstacle
+    robot.wait()
+robot.setForwardVel(0)#stop
+robot.stop()#close connection
 ```
 
 2. To run the script, make sure that the RoboSim app is open and running. In the terminal, use the command "python test.py", replacing "test.py" with the name of your file if you named it something different, and then go to the RoboSim app and hit the start script button. (Note: Again, depending on the active version of python for MacOS users, they may need to replace the keyword python in the command with python3). 
