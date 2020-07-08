@@ -25,13 +25,18 @@ There are 4 camera modes available
 Clicking the "Place Obstacles" button will zoom the user out to a point where they can see the entire map. They may use arrow keys/WASD to be able to pan the camera around, and either use the Q and E buttons or use their mouses scroll wheel to zoom in or out. The slightly transparent green block is a cursor, and when the mouse is pressed, a solid block will be placed where it is. This cursor supports click+drag. Hit escape at any time to reveal the mouse, and click anywhere to control the cursor again.
 
 ## Running scripts
-One of the main features of this simulator is the ability to run scripts using Python. Thankfully, setup for python is very easy. Users will have to have [python](https://www.python.org/downloads/) installed on their machine, as well as an IDE that supports it (I recommend [Visual Studio Code](https://code.visualstudio.com/), which is very lightweight and easy to use. You must also install the [python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python) for VSCode). 
+One of the main features of this simulator is the ability to run scripts using Python. Thankfully, setup for python is very easy. 
+
+### Setup
+Users will have to have [python](https://www.python.org/downloads/) installed on their machine, as well as an IDE that supports it (I recommend [Visual Studio Code](https://code.visualstudio.com/), which is very lightweight and easy to use. You must also install the [python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python) for VSCode). 
 
 1. Once all of that is setup up, users should create a folder for their scripts, something like "Robosim scripts" which they can place on their desktop. 
 2. In VSCode, go to File -> Open Folder and select the folder you just created to open it.
 3. Open a terminal in VSCode, by using the keyboard command Ctrl+` or going to View->Terminal. A terminal will open up in the bottom of the screen.
 4. In the terminal, use the command "pip install robosim3d" (Note: on MacOS, depending on if python 3 is active, users may need to use "pip3 install robosim3d" instead. To check this, VSCode will display which python version is active in the bottom left).
-5. Users can use one copy and paste the test script into a new file, (created by clicking on the new file button, or File -> New file) naming it "test.py" or something along those lines, and pasting in the test script provided. 
+
+### Running a script
+1. Users can use one copy and paste the test script into a new file, (created by clicking on the new file button, or File -> New file) naming it "test.py" or something along those lines, and pasting in the test script provided. 
 
 Here is the test script:
 
@@ -51,8 +56,8 @@ robot.setForwardVel(0)
 robot.stop()
 ```
 
-6. To run the script, make sure that the RoboSim app is open and running. In the terminal, use the command "python test.py", replacing "test.py" with the name of your file if you named it something different, and then go to the RoboSim app and hit the start script button. (Note: Again, depending on the active version of python for MacOS users, they may need to replace the keyword python in the command with python3). 
-7. The robot in the app should start doing whatever you tell it to in the script. If you want to stop mid-script, hit the "stop script" button in the RoboSim app. To reset the robots position, use the Reset Robot Position button.
+2. To run the script, make sure that the RoboSim app is open and running. In the terminal, use the command "python test.py", replacing "test.py" with the name of your file if you named it something different, and then go to the RoboSim app and hit the start script button. (Note: Again, depending on the active version of python for MacOS users, they may need to replace the keyword python in the command with python3). 
+3. The robot in the app should start doing whatever you tell it to in the script. If you want to stop mid-script, hit the "stop script" button in the RoboSim app. To reset the robots position, use the Reset Robot Position button.
 
 The nature of the method used to connect the python script with the RoboSim app (sockets, for those who are interested) can lead to some issues if a script is run without the RoboSim app being ready. If for some reason you run a python script without the RoboSim app open, it may result in an infinite loop in the python script. To stop this, place your cursor in the terminal in VSCode and use the keyboard shortcut Ctrl+C to stop the script. If this for some reason does not stop the script(if the script is stopped properly, a new line such as "PS C:\Users\<UserName>\Desktop\RoboSim Scripts>" will appear), you will have to hard stop the terminal by clicking the trash can icon to delete it.
 
