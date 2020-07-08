@@ -4,6 +4,7 @@
 
 ```python
 from robosim3d import Robot
+import time
 robot = Robot()
 while(not robot.connected):
     robot.wait()
@@ -15,7 +16,7 @@ while(not robot.started):
 robot.stop()
 ```
 
-A script should always be set up like this. The first two lines import the needed class and create a robot. The first while loop waits for a connection to be established, and the second one waits for you to hit the "Start Script" button in the RoboSim app. After this, you write what you want the robot to do, and after that, call the stop method to properly stop the program. Whenever you use a while loop, you MUST use the robot.wait() function inside of it, which is needed to handle errors and stop the program properly in case the connection between the script and the RoboSim app gets broken.
+A script should always be set up like this. The first two lines import needed modules, like the robot class to control the robot and the time module to be able to wait for certain amounts of time. The first while loop waits for a connection to be established, and the second one waits for you to hit the "Start Script" button in the RoboSim app. After this, you write what you want the robot to do, and after that, call the stop method to properly stop the program. Whenever you use a while loop, you MUST use the robot.wait() function inside of it, which is needed to handle errors and stop the program properly in case the connection between the script and the RoboSim app gets broken.
 
 ## Robot class
 The robot class is what allows the script that you write to interact with the RoboSim app. Here are the methods to interact with it.
