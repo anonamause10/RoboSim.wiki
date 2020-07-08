@@ -1,5 +1,8 @@
 # Welcome to the RoboSim wiki!
 
+# Description 
+This app is an interactive robotics playground with a robot that can be controlled either in the app with a keyboard or through python scripting. 
+
 ## Installation
 
 ### Windows
@@ -60,5 +63,8 @@ robot.stop()
 3. The robot in the app should start doing whatever you tell it to in the script. If you want to stop mid-script, hit the "stop script" button in the RoboSim app. To reset the robots position, use the Reset Robot Position button.
 
 The nature of the method used to connect the python script with the RoboSim app (sockets, for those who are interested) can lead to some issues if a script is run without the RoboSim app being ready. If for some reason you run a python script without the RoboSim app open, it may result in an infinite loop in the python script. To stop this, place your cursor in the terminal in VSCode and use the keyboard shortcut Ctrl+C to stop the script. If this for some reason does not stop the script(if the script is stopped properly, a new line such as "PS C:\Users\<UserName>\Desktop\RoboSim Scripts>" will appear), you will have to hard stop the terminal by clicking the trash can icon to delete it.
+
+# Documentation 
+Click [here](https://github.com/anonamause10/RoboSim/wiki/Documentation) for the documentation.
 
 
